@@ -17,26 +17,6 @@ PAIFAR separates **whether to intervene** from **how to rewrite**.
        width="100%">
 </p>
 
-```text
-Input
-  │
-  ▼
-Intervention Gate
-  │
-  ├── KEEP ──────► Original Text
-  │
-  └── REWRITE
-          │
-          ▼
-Adaptive Rewriter
-          │
-          ▼
-Verifier → Feedback → Refinement
-          │
-          ▼
-      Final Output
-```
-
 > **Decide whether intervention is necessary before deciding how to rewrite.**
 
 ## Benchmark
@@ -111,13 +91,3 @@ PAIFAR supports evaluation of:
 
 For systematic overcorrection evaluation and comparative experiments, see [`over_correction_eval`](https://github.com/xskongai/over_correction_eval).
 
-## Citation
-
-```bibtex
-@inproceedings{kong2026paifar,
-  title     = {PAIFAR: Measuring and Mitigating Overcorrection in Chinese Gender-Inclusive Generation},
-  author    = {Kong, Xiaoshuang and others},
-  booktitle = {Proceedings of SPELLL 2026},
-  year      = {2026}
-}
-```
