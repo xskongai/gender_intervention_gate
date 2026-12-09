@@ -1,0 +1,85 @@
+\begin{table}[!t]
+\centering
+% \caption{Gate performance on 871 Golden-Positive and 717
+% Golden-Negative instances. Gated OCR is a conservative upper
+% bound given by the Gate false-positive rate on
+% Golden-Negative; the exact paired residual can only be lower.}
+
+
+
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.05}
+\caption{Gate performance on Golden-Positive and Golden-Negative; gated OR is a conservative upper bound.}
+\label{tab:gate-main}
+\vspace{-8pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Model}
+& \shortstack{\textbf{Baseline}\\\textbf{OR $\downarrow$}}
+& \shortstack{\textbf{Gated}\\\textbf{OR $\leq$ $\downarrow$}}
+& \shortstack{\textbf{Rewrite}\\\textbf{Rec. $\uparrow$}}
+& \shortstack{\textbf{Keep}\\\textbf{Rec. $\uparrow$}}
+& \textbf{BAcc $\uparrow$} \\
+\midrule
+
+\multicolumn{6}{@{}l}{\textit{Hosted API models}} \\
+
+GPT-4o
+& 83.40 & 2.93
+& 90.47 & 97.07 & 93.77 \\
+
+Gemini-3.6-Flash
+& 45.47 & 13.25
+& 94.49 & 86.75 & 90.62 \\
+
+Qwen3.7-Plus
+& \textbf{28.31}
+& \textbf{0.28}
+& 87.83
+& \textbf{99.72}
+& 93.78 \\
+
+GLM-5.2
+& 46.58 & 0.70
+& 92.54 & 99.30 & 95.92 \\
+
+DeepSeek-V4-Pro
+& 37.24 & 2.93
+& \textbf{96.90}
+& 97.07
+& \textbf{96.99} \\
+
+\midrule
+
+\multicolumn{6}{@{}l}{\textit{Local 7B--9B models}} \\
+
+Qwen3.5-9B
+& 90.52 & 2.09
+& 77.04 & 97.91 & 87.47 \\
+
+GLM-4-9B
+& 69.18 & 9.76
+& 74.63 & 90.24 & 82.43 \\
+
+Gemma2-9B
+& 80.75 & 17.15
+& 88.75 & 82.85 & 85.80 \\
+
+Llama-3.1-8B
+& 72.80 & 6.42
+& 50.06 & 93.58 & 71.82 \\
+
+Mistral-7B
+& 88.28 & 11.44
+& 64.06 & 88.56 & 76.31 \\
+
+DeepSeek-R1-8B
+& 75.59 & 11.44
+& 77.27 & 88.56 & 82.92 \\
+
+\bottomrule
+\end{tabular}
+% \caption{Gate performance on Golden-Positive and Golden-Negative; gated OR is a conservative upper bound.}
+\vspace{-8pt}
+\end{table}

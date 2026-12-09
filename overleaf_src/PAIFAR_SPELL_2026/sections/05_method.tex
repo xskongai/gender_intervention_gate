@@ -1,0 +1,156 @@
+\section{Methodology: PAIFAR}
+\label{sec:method}
+
+\subsection{Framework Overview}
+\label{sec:framework-overview}
+
+PAIFAR addresses the two levels of overcorrection identified in
+Section~\ref{sec:problem-formulation}: unnecessary intervention and
+excessive realization. It therefore separates control over
+\emph{whether} gender-inclusive intervention should occur from control
+over \emph{how} a needed intervention is realized.
+
+As illustrated in Figure~\ref{fig:framework}, PAIFAR consists of a
+\emph{Protection-Aware Intervention Gate} and a
+\emph{Feedback-Guided Adaptive Rewriter}. Given an input \(x\), the
+Gate first predicts whether intervention is needed. Inputs assigned Keep are returned unchanged, while only inputs assigned Rewrite are passed to the Rewriter:
+\begingroup
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\begin{equation}
+G(x)=
+\begin{cases}
+x, & d(x)=\text{Keep},\\
+R(x), & d(x)=\text{Rewrite},
+\end{cases}
+\label{eq:paifar-routing}
+\end{equation}
+\endgroup
+where \(d(x)\) denotes the intervention decision and \(R(x)\) the
+rewriting output. The Rewriter then generates a semantically
+constrained candidate and, when necessary, refines it using
+criterion-specific verifier feedback.
+
+\input{figures/pairgen_exact_acl_figure}
+
+\subsection{Protection-Aware Intervention Gate}
+\label{sec:gate}
+
+The Protection-Aware Intervention Gate prevents gender-related
+expressions or superficial bias cues from automatically triggering
+rewriting. Instead, it asks whether sufficient grounds for intervention
+remain after the relevant factual, referential, identity-related,
+discourse, and pragmatic functions have been considered.
+
+To specify how the intervention decision \(d(x)\) in Eq.~(5) is made, the Gate uses a rule-first cascade combining high-confidence programmatic protection rules with contextual LLM judgment:
+\begingroup
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\begin{equation}
+d(x)=
+\begin{cases}
+\text{Keep}, & g_{\mathrm{rule}}(x)=1,\\
+g_{\mathrm{llm}}(x), & g_{\mathrm{rule}}(x)=0,
+\end{cases}
+\label{eq:gate}
+\end{equation}
+\endgroup
+where \(g_{\mathrm{rule}}(x)\) indicates that an input matches a
+high-confidence protection rule and
+\(g_{\mathrm{llm}}(x)\in\{\text{Keep},\text{Rewrite}\}\) denotes
+the contextual LLM decision.
+
+The rule branch handles well-defined cases for which preservation can
+be established with high confidence. All unresolved cases are passed
+to the LLM, which evaluates the expression in its broader context,
+including factual content, identity and reference, speaker stance, and
+pragmatic purpose. The Gate outputs "Keep" when the relevant
+gender information serves a necessary linguistic or communicative
+function and "Rewrite" only when a genuine gender-inclusive
+problem remains after those functions are accounted for.
+
+\vspace{-4pt}
+\subsection{Feedback-Guided Adaptive Rewriter}
+\label{sec:rewriter}
+
+For inputs assigned "Rewrite", the Feedback-Guided Adaptive Rewriter uses
+semantic-preserving generation, verification, criterion-specific refinement,
+and early stopping with fallback selection.
+
+The initial generation prompt instructs the model to mitigate the
+identified gender-inclusive problem while preserving the source's core
+information and communicative purpose and avoiding changes beyond what
+is necessary. At round \(t\), the resulting candidate \(y^{(t)}\) is
+evaluated by a Verifier:
+\begingroup
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\begin{equation}
+V(x,y^{(t)})
+=
+\left(a^{(t)},s^{(t)},f^{(t)}\right),
+\label{eq:verifier}
+\end{equation}
+\endgroup
+where \(a^{(t)}\) indicates whether the candidate passes verification,
+\(s^{(t)}\) is its overall score, and \(f^{(t)}\) specifies the unmet
+requirements.
+
+The Verifier assesses three aspects: \emph{debiasing effectiveness},
+\emph{linguistic naturalness}, and rewrite-type-aware
+\emph{content quality}. For local edits, content quality emphasizes
+semantic preservation, factual faithfulness, and appropriate
+modification scope. For global reconstruction, it emphasizes
+preservation of core content, relevance, and communicative purpose.
+
+A candidate satisfying all applicable criteria is accepted immediately.
+Otherwise, the next prompt is adapted according to the failed
+criteria:
+\begingroup
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\begin{equation}
+p^{(t+1)}
+=
+A\!\left(p^{(t)},f^{(t)}\right),
+\qquad
+y^{(t+1)}
+=
+R\!\left(x,p^{(t+1)}\right).
+\label{eq:adaptive-refinement}
+\end{equation}
+\endgroup
+This makes refinement targeted rather than repetitive: insufficient
+debiasing strengthens the mitigation instruction, low naturalness
+triggers expression-level revision, semantic drift strengthens
+faithfulness constraints, and source deviation strengthens relevance
+constraints.
+
+To bound inference cost, PAIFAR performs at most \(T=3\) generation
+rounds and stops as soon as a candidate passes verification. If no
+candidate satisfies all criteria within the limit, the system returns
+the highest-scoring candidate:
+\begingroup
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\begin{equation}
+y^{*}
+=
+\arg\max_{1\leq t\leq T}s^{(t)},
+\qquad T=3.
+\label{eq:fallback}
+\end{equation}
+\endgroup
+The resulting generate--verify--targeted-refine loop therefore combines
+early stopping for satisfactory outputs with bounded refinement and
+fallback selection for unresolved cases.

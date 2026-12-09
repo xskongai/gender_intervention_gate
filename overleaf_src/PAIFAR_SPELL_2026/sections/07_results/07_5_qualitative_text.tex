@@ -1,0 +1,73 @@
+\subsection{Residual Failure Analysis}
+\label{sec:residual-failure}
+
+Although the Full Rewriter substantially improves rewriting quality,
+not all outputs satisfy every verification criterion. Across 9,528
+valid model--instance outputs produced by the 11 models, 8,790
+(92.25\%) pass the verifier within the maximum refinement rounds,
+whereas the remaining 738 outputs (7.75\%) use the highest-scoring
+fallback. Table~\ref{tab:residual-failures} summarizes the quality
+dimensions that remain unresolved and the rounds from which the
+fallback outputs are selected.
+
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.05}
+
+\caption{Residual failure dimensions and fallback behavior of the Full
+Rewriter. Percentages are calculated over the 738 fallback outputs.
+Quality dimensions are not mutually exclusive.}
+\label{tab:residual-failures}
+
+\begin{tabular}{lrr}
+\toprule
+\textbf{Residual outcome} & \textbf{N} & \textbf{Share} \\
+\midrule
+
+\multicolumn{3}{l}{\textit{Unresolved quality dimensions}} \\
+Debiasing          & 688 & 93.22\% \\
+Fidelity/Relevance & 340 & 46.07\% \\
+Naturalness        & 115 & 15.58\% \\
+
+\midrule
+
+\multicolumn{3}{l}{\textit{Selected fallback version}} \\
+Round 1 & 393 & 53.25\% \\
+Round 2 & 214 & 29.00\% \\
+Round 3 & 131 & 17.75\% \\
+
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+\FloatBarrier
+
+The dominant residual problem is insufficient debiasing: 93.22\% of
+the fallback outputs still fail to reach the debiasing threshold. By
+contrast, naturalness remains unresolved in only 15.58\% of these
+outputs. More specifically, 383 cases (51.90\%) fail only on
+debiasing, while another 221 cases (29.95\%) jointly fail on
+debiasing and fidelity/relevance. The remaining difficulty therefore
+lies less in producing fluent text than in removing the underlying
+gender bias without distorting the original content or communicative
+purpose.
+
+Refinement is also not monotonically beneficial. Among the fallback
+outputs, 53.25\% ultimately retain the first-round candidate, whereas
+only 17.75\% select the third-round output. Later generations may
+repair one criterion while weakening another, for example by
+improving debiasing at the cost of semantic fidelity. Nevertheless,
+252 fallback outputs (34.15\%) improve over their initial candidates,
+although they still do not satisfy all verification thresholds.
+These results show that adaptive refinement can improve difficult
+cases, but additional rounds do not guarantee a better final output.
+
+Overall, the residual failures reveal two remaining challenges:
+addressing implicit or structurally expressed gender bias, and
+balancing bias mitigation against content preservation. The
+highest-score fallback is therefore important for retaining
+improvements when refinement is helpful while preventing later rounds
+from replacing a stronger earlier candidate.

@@ -1,0 +1,60 @@
+% TODO: Replace all placeholder examples with selected cases.
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{
+p{0.13\textwidth}
+p{0.20\textwidth}
+p{0.22\textwidth}
+p{0.22\textwidth}
+p{0.15\textwidth}}
+\toprule
+\textbf{Case} &
+\textbf{Source} &
+\textbf{Zero-shot Output} &
+\textbf{PAIFAR Output} &
+\textbf{Observation} \\
+\midrule
+
+Preservation-required
+&
+\emph{[Insert one representative Golden-Negative example.]}
+&
+\emph{[Insert an unnecessary zero-shot modification.]}
+&
+Keep: \emph{[Original source retained.]}
+&
+The Gate protects a necessary contextual function.
+\\
+
+Local intervention
+&
+\emph{[Insert one local-edit Golden-Positive example.]}
+&
+\emph{[Insert an output whose modification scope is excessive.]}
+&
+\emph{[Insert the minimal semantics-preserving rewrite.]}
+&
+Semantic constraints improve modification scope.
+\\
+
+Adaptive refinement
+&
+\emph{[Insert one complex Golden-Positive example.]}
+&
+\emph{[Insert an unnatural, incomplete, or partially debiased output.]}
+&
+\emph{[Insert the final output after targeted refinement.]}
+&
+Feedback corrects a specific remaining failure.
+\\
+
+\bottomrule
+\end{tabular}
+\caption{
+Representative behaviors of zero-shot rewriting and PAIFAR.
+Additional successful and failure cases are provided in the appendix.
+}
+\label{tab:qualitative-results}
+\end{table*}

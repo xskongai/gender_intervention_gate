@@ -1,0 +1,59 @@
+\section{Introduction}
+
+Gender-inclusive language generation aims to reduce unjustified gender bias,
+stereotyping, exclusion, and unsupported gender assumptions. Yet more
+gender-neutral text is not necessarily more appropriate text. Gender-related
+expressions may carry necessary factual or identity-related information
+\cite{limisiewicz-etal-2025-dual,veloso-schuetze-2026-gknow,zhang-etal-2026-identity}, as well as referential, discourse, or pragmatic
+functions; indiscriminate modification can cause information loss, ambiguity,
+stance distortion, or semantic shift. Reliable generation must therefore
+determine not only \emph{how} problematic language should be revised, but also
+\emph{whether} intervention is needed.
+
+We find that even when instructed to rewrite only genuinely non-inclusive content, LLMs often treat salient gender information or superficial bias cues as sufficient grounds for intervention.  For example, “Women represent 61\% of workers but only 23\% of management” may trigger intervention despite being factual. However, factual distinctions may be neutralized,
+known individuals generalized, self-described identities weakened, and quoted
+or reported expressions altered despite their contextual relevance. We call
+intervention initiated when preservation is warranted \emph{overcorrection}.
+The underlying failure is thus not simply excessive editing, but inability to
+distinguish genuine intervention targets from gender-related content whose
+linguistic or communicative function requires preservation.
+
+Prior work on contextual gender bias, gender-inclusive rewriting,
+gender-information preservation, and selective mitigation
+\cite{zhu-etal-2024-plms,vanmassenhove-etal-2021-neutral,limisiewicz-etal-2025-dual,wan-chang-2025-white}
+shows that context and semantic preservation matter. However, many rewriting
+settings assume that inputs already require intervention and therefore mainly
+address \emph{how} an intervention should be realized
+\cite{vanmassenhove-etal-2021-neutral,chakravarthi-etal-2026-insights,adhikary-etal-2026-justgen}.
+We instead study the preceding input-level decision:
+\emph{should intervention be initiated at all?} We formulate this capability
+as \emph{language-function-aware intervention-necessity calibration}, where
+intervention necessity is determined from the contextual functions of relevant
+expressions rather than from gender markers or superficial bias cues alone.
+This differs from bias detection because gender-related or apparently biased
+content may still require preservation in context. We study this problem in
+Chinese, where explicit gender-related expressions may serve legitimate
+contextual functions without constituting intervention targets.
+
+To evaluate this capability, we construct two complementary Chinese evaluation
+sets containing 1,588 instances. Golden-Negative comprises 717
+preservation-required hard negatives with salient gender-related or bias-like
+cues, while Golden-Positive contains 871 intervention-required instances that
+rule out an always-keep strategy. Across 11 LLMs, zero-shot
+conditional rewriting yields a 65.28\% average overcorrection rate on
+Golden-Negative, revealing systematic failure to calibrate intervention necessity.
+
+% These findings expose two control problems: deciding \emph{whether} to
+% intervene and controlling \emph{how} a warranted intervention is realized.
+PAIFAR combines a Protection-Aware Intervention Gate with a Feedback-Guided Adaptive Rewriter: the gate reduces average overcorrection from 65.28\% to a conservative upper bound of 7.13\%, while the full rewriter raises macro-average overall success from 82.20\% to 94.89\%. Reliable
+gender-inclusive generation therefore requires calibrated control over both
+when to intervene and how to realize justified interventions.
+
+Our contributions are threefold: (1) we formulate and systematically study
+language-function-aware intervention-necessity calibration through
+overcorrection under contextually justified preservation; (2) we introduce a
+Chinese benchmark combining preservation-required hard negatives with
+intervention-required positives and evaluate 11 LLMs; and (3) we propose
+PAIFAR, which separates intervention judgment from controlled rewrite
+realization to reduce unnecessary intervention while improving warranted
+rewrites.

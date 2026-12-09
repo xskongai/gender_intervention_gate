@@ -1,0 +1,68 @@
+\section{Related Work}
+\label{sec:related-work}
+
+\vspace{-5pt}
+\subsection{Contextual Gender Bias and Language Reform}
+\vspace{-3pt}
+Gender-bias research has increasingly moved from isolated lexical
+associations and template-based tests toward contextualized settings.
+For Chinese, Zhu et al.~\cite{zhu-etal-2024-plms} study gender bias
+using naturally occurring sentences, McBE
+\cite{lan-etal-2025-mcbe} broadens evaluation across bias categories
+and tasks, and Gao and Kreiss~\cite{gao-kreiss-2025-measuring} show
+that evaluation framing itself can affect measured gender
+distributions. Watson et al.~\cite{watson-etal-2025-analyzing}
+further demonstrate that LLM revisions of gendered role nouns vary
+with sociolinguistic context and competing values surrounding language
+reform. Together, these studies show that gender-related language
+cannot be interpreted independently of context. Our work builds on
+this view but asks a different question: whether the contextual and
+communicative functions of gender-related content provide sufficient
+grounds for gender-inclusive intervention at all.
+
+\vspace{-5pt}
+\subsection{Preserving Legitimate Gender Information}
+\vspace{-3pt}
+A related line of work argues that debiasing should not erase
+legitimate gender information. 2DAMA
+\cite{limisiewicz-etal-2025-dual} explicitly separates stereotypical
+associations from factual gender cues, while GKnow
+\cite{veloso-schuetze-2026-gknow} shows that factual gender and gender
+bias can be strongly entangled in model representations, so debiasing
+may reduce factual gender knowledge even when conventional bias
+measures show improvement. Zhang et al.~\cite{zhang-etal-2026-identity} extend
+preservation beyond factual gender by selectively neutralizing
+non-critical demographic information while retaining identity
+attributes needed for downstream generation. These findings establish
+that gender information and gender bias are not interchangeable
+mitigation targets. We extend this preservation perspective to the
+intervention decision itself: factual, referential, identity-related,
+discourse, or pragmatic functions may indicate that a gender-inclusive
+rewrite should not be initiated in the first place.
+\vspace{-5pt}
+\subsection{Gender-Inclusive and Controlled Rewriting}
+\vspace{-3pt}
+Gender-inclusive rewriting aims to transform biased or exclusionary
+language while preserving source meaning and linguistic quality.
+NeuTral Rewriter~\cite{vanmassenhove-etal-2021-neutral} combines
+rule-based and neural rewriting, the LT-EDI 2026 shared task
+\cite{chakravarthi-etal-2026-insights} extends gender-inclusive
+rewriting and counterfactual generation across languages, and JustGen
+\cite{adhikary-etal-2026-justgen} emphasizes controlled realization
+through constrained generation and self-evaluation. These approaches
+improve \emph{how} an intervention is realized, including semantic
+preservation, minimal editing, and output control. However, many
+benchmarked rewriting settings most closely related to ours begin with
+inputs already designated as biased or requiring rewriting. They
+therefore provide limited evidence about whether intervention itself
+is needed.
+\vspace{-5pt}
+\subsection{Selective Mitigation and Intervention Calibration}
+\vspace{-3pt}
+Recent work also moves from uniform toward selective mitigation. Wan
+and Chang~\cite{wan-chang-2025-white} use an agency classifier to
+identify and selectively rewrite text associated with social bias. In
+detoxification, Ke et al.~\cite{ke-etal-2026-paraphrase} identify
+overcorrection from uniformly processing toxic comments and propose
+detoxifiability-aware conditional filtering or paraphrasing with
+feedback-adaptive refinement. These studies show the value of conditioning mitigation on instance or target properties. Our work shares this selective-intervention perspective but operates at an earlier decision level: rather than deciding where or how an identified target should be modified, we ask whether gender-related or bias-like content requires intervention after considering its linguistic and communicative functions. Therefore, PAIFAR separates the decision of whether to intervene from the realization of the intervention.

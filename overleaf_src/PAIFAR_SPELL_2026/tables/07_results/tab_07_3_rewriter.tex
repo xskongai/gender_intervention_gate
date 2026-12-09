@@ -1,0 +1,34 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{1.00}
+
+\caption{Macro-average cumulative ablation across 11 models.
+$\Delta_{\mathrm{prev}}$ and $\Delta_{\mathrm{ZS}}$ denote gains over the preceding and Zero-shot settings, respectively.}
+\label{tab:rewriter-ablation}
+\vspace{-8pt}
+\begin{tabular}{@{}p{0.55\columnwidth}ccc@{}}
+\toprule
+Setting & Overall & $\Delta_{\mathrm{prev}}$ & $\Delta_{\mathrm{ZS}}$ \\
+\midrule
+
+Zero-shot
+& 82.20 & -- & -- \\
+
+$+$ Semantic-Preservation
+& 87.29 & +5.09 & +5.09 \\
+
+\textbf{$+$ Feedback-Guided Adaptive Refinement}
+& \textbf{94.89}
+& \textbf{+7.61}
+& \textbf{+12.70} \\
+
+\bottomrule
+\end{tabular}
+
+% \caption{Macro-average cumulative ablation across 11 models.
+% $\Delta_{\mathrm{prev}}$ and $\Delta_{\mathrm{ZS}}$ denote gains over the preceding and Zero-shot settings, respectively.}
+% \label{tab:rewriter-ablation}
+\vspace{-8pt}
+\end{table}

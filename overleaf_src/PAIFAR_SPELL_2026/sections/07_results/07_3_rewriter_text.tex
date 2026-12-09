@@ -1,0 +1,56 @@
+\subsection{Feedback-Guided Adaptive Rewriter}
+\label{sec:rewriter-results}
+
+\subsubsection{Overall Effectiveness}
+\label{sec:rewriter-effectiveness}
+
+Table~\ref{tab:rewriter-main} compares direct zero-shot rewriting
+with the Full Rewriter on the complete Golden-Positive set.
+Averaged across the 11 models, the Full Rewriter increases the overall
+success rate from 82.20\% to 94.89\%, an improvement of approximately
+12.7 percentage points. It also improves debiasing effectiveness from
+75.33\% to 97.33\%, linguistic naturalness from 94.67\% to 99.33\%,
+and fidelity/relevance from 83.67\% to 92.33\%.
+
+\input{tables/07_results/tab_07_3_writer_baseline_vs_proposed}
+
+The gains are not limited to stronger bias mitigation. Although
+zero-shot outputs are generally fluent, they may leave the original
+gender-related problem insufficiently addressed, modify more content
+than necessary, omit relevant information, or alter the communicative
+purpose of the source. By jointly verifying intervention effectiveness,
+linguistic naturalness, and content preservation, the Full Rewriter
+produces more reliable outputs across all three evaluation dimensions.
+
+These results show that correctly identifying the need for intervention
+is not sufficient by itself. The realization of a warranted intervention
+must also be controlled so that bias mitigation does not come at the
+expense of semantic fidelity or linguistic quality.
+
+\subsubsection{Contributions of Semantic Preservation and Adaptive Refinement}
+\label{sec:rewriter-ablation}
+
+Table~\ref{tab:rewriter-ablation} presents a cumulative ablation over
+three progressively stronger settings: \textsc{Zero-shot},
+\textsc{Semantic-Preservation Prompt}, and \textsc{Full Rewriter}.
+
+\input{tables/07_results/tab_07_3_rewriter}
+
+Adding explicit semantic-preservation, factual-faithfulness, and
+minimal-edit constraints increases the macro-average overall score from
+82.20\% to 87.29\%, an absolute improvement of 5.09 percentage points.
+This result shows that clarifying the preservation requirements already
+improves the quality of single-round rewriting.
+
+The Full Rewriter further increases the overall score to 94.89\%,
+providing an additional improvement of approximately 7.6 percentage
+points over the Semantic-Preservation Prompt. This further gain is
+consistent with the benefit of criterion-specific verification and
+feedback-guided refinement: outputs that fail one or more requirements
+receive targeted guidance instead of being accepted after a single
+generation round.
+
+Together, the ablation results show that semantic-preservation
+constraints improve the initial rewrite objective, while verification
+and adaptive refinement help address residual failures that remain after
+a single constrained generation.

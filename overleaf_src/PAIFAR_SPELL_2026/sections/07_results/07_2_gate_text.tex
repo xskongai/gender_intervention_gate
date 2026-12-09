@@ -1,0 +1,41 @@
+\subsection{Protection-Aware Intervention Gate}
+\label{sec:gate-results}
+
+\subsubsection{Effectiveness of the Gate}
+\label{sec:gate-effectiveness}
+
+Table~\ref{tab:gate-main} shows that the Gate substantially reduces
+unnecessary intervention across all evaluated models. The average
+overcorrection rate decreases from 65.28\% under direct zero-shot
+rewriting to a conservative upper bound of 7.13\% after Gate filtering,
+corresponding to a guaranteed relative reduction of at least 89.09\%.
+
+\input{tables/07_results/tab_07_2_gate_main}
+
+This improvement is not obtained by indiscriminately predicting Keep. When evaluated jointly on Golden-Negative and
+Golden-Positive, the Gate maintains high recall for both
+preservation-required and intervention-required inputs, with the
+strongest configuration reaching 96.99\% Balanced Accuracy. The Gate
+therefore reduces overcorrection while retaining sensitivity to genuine
+rewriting needs.
+
+These results show that separating intervention judgment from generation
+provides substantially more reliable control than relying on a single
+rewriting instruction.
+
+\subsubsection{Contribution of Programmatic Rules}
+\label{sec:gate-rule-ablation}
+
+Table~\ref{tab:gate-ablation} compares the full Rule+LLM Gate with an
+LLM-only variant. Adding programmatic rules improves preservation
+performance and overall decision balance without weakening the
+recognition of genuine intervention cases.
+
+\input{tables/07_results/tab_07_2_gate_ablation}
+
+The two components play complementary roles. Rules handle well-defined,
+high-confidence protection cases consistently, while the LLM is reserved
+for inputs whose intervention status depends on broader contextual
+reasoning. The results support the hybrid design: rules constrain
+avoidable LLM errors where the boundary is clear, rather than replacing
+contextual judgment.

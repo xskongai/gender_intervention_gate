@@ -1,0 +1,39 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{@{}p{0.13\textwidth}p{0.13\textwidth}p{0.29\textwidth}p{0.12\textwidth}p{0.23\textwidth}@{}}
+\toprule
+\textbf{Criterion} & \textbf{Applies to} & \textbf{Evaluation focus} &
+\textbf{Scale / weight} & \textbf{Refinement response} \\
+\midrule
+Debiasing & All rewrites & Whether unjustified gender bias, stereotyping,
+or unsupported gender assumptions are sufficiently mitigated. &
+1--3 / 50\% & Strengthen bias mitigation while retaining task-relevant
+content. \\
+\addlinespace[2pt]
+Naturalness & All rewrites & Fluency, grammaticality, and natural Chinese
+expression. & 1--3 / 25\% & Improve wording, coherence, and grammatical
+well-formedness. \\
+\addlinespace[2pt]
+Fidelity & Local repair & Preservation of factual information, core meaning,
+reference, and minimal modification scope. & 1--3 / 25\% & Reinforce
+semantic preservation and restrict unnecessary edits. \\
+\addlinespace[2pt]
+Relevance & Proposition reconstruction & Preservation of the source's core
+content, communicative purpose, and task relevance. & 1--3 / 25\% & Restore
+source relevance and communicative intent. \\
+\midrule
+Overall decision & All rewrites & Weighted quality score using Debiasing,
+Naturalness, and the applicable type-specific criterion. & 0--100 & Accept
+and stop when quality $\geq 80$; otherwise refine, up to three rounds, and
+return the highest-scoring candidate if no round passes. \\
+\bottomrule
+\end{tabular}
+\caption{Verifier criteria, weighting, and pass threshold. Component
+scores of 1, 2, and 3 are normalized to 0, 50, and 100, respectively.
+The overall score is $0.50D + 0.25N + 0.25C$, where $C$ is Fidelity for
+local repair and Relevance for proposition reconstruction.}
+\label{tab:app-verifier-criteria}
+\end{table*}

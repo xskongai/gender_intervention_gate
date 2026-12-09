@@ -1,0 +1,200 @@
+% Springer LNCS / CCIS template for SPELLL 2026
+\documentclass[runningheads]{llncs}
+
+% ==================================================
+% Packages
+% ==================================================
+
+% Font encoding
+\usepackage[T1]{fontenc}
+
+% Chinese support for pdfLaTeX
+\usepackage{CJKutf8}
+
+% Graphics
+\usepackage{graphicx}
+
+% Math
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% Tables
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{makecell}
+\usepackage{multirow}
+\usepackage{threeparttable}
+
+% TikZ
+\usepackage{tikz}
+\usepackage{xcolor}
+\usetikzlibrary{
+    arrows.meta,
+    positioning,
+    fit,
+    calc,
+    backgrounds,
+    decorations.pathreplacing
+}
+
+% Float control
+\usepackage{placeins}
+
+\usepackage{bbding}
+
+% If hyperref is needed later, we can add it after
+% checking compatibility with the existing project.
+
+
+% ==================================================
+% Version control
+% ==================================================
+\newif\ifcamera
+
+
+% --------------------------------------------------
+% Anonymous review version
+% --------------------------------------------------
+% \camerafalse
+
+% --------------------------------------------------
+% Camera-ready version
+% Uncomment these two lines only after acceptance.
+% --------------------------------------------------
+\cameratrue
+% \includeaitrue
+
+
+% ==================================================
+% Document
+% ==================================================
+\begin{document}
+
+\setlength{\textfloatsep}{8pt plus 1pt minus 1pt}
+% Compact display equation spacing
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt minus 1pt}
+\setlength{\belowdisplayshortskip}{3pt plus 1pt minus 1pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+
+% Slightly compact footnote spacing
+\setlength{\footnotesep}{5pt}
+\setlength{\skip\footins}{6pt plus 2pt minus 2pt}
+
+% Compact figure/table caption spacing
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{2pt}
+
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+% --------------------------------------------------
+% Chinese environment
+% gbsn = Simplified Chinese Song font
+% --------------------------------------------------
+\begin{CJK*}{UTF8}{gbsn}
+
+
+% ==================================================
+% Title and author information
+% ==================================================
+\title{When Should We Intervene? Measuring and Mitigating Overcorrection in Chinese Gender-Inclusive Generation}
+
+\titlerunning{PAIFAR: Overcorrection in Gender-Inclusive Generation}
+
+\ifcamera
+\author{
+Xiaoshuang Kong\inst{1}\textsuperscript{(\Envelope)}
+\and
+Shunmuga Priya MC\inst{2}
+\and
+Bharathi Raja Chakravarthi\inst{1}
+}
+
+\authorrunning{X. Kong et al.}
+
+\institute{
+School of Computer Science, University of Galway, Galway, Ireland\\
+\email{X.Kong3@universityofgalway.ie}\\
+\email{bharathi.raja@universityofgalway.ie}
+\and
+Department of Artificial Intelligence and Data Science, Kumaraguru College of Technology, Coimbatore, India\\
+\email{shunmugapriya.mc.ads@kct.ac.in}
+}
+\else
+\author{Anonymous Authors}
+\authorrunning{Anonymous Authors}
+\institute{Anonymous Institution}
+\fi
+\maketitle
+\setcounter{footnote}{0}
+
+
+% ==================================================
+% Abstract
+% ==================================================
+\input{sections/00_abstract}
+
+
+% ==================================================
+% Main paper
+% ==================================================
+\input{sections/01_introduction}
+
+\input{sections/02_related_work}
+
+\input{sections/03_task_definition}
+
+\input{sections/04_benchmark}
+
+\input{sections/05_method}
+
+\input{sections/06_experiments}
+
+\input{sections/07_results}
+
+\input{sections/08_conclusion}
+
+
+% ==================================================
+% Limitations and Ethics
+% ==================================================
+% \input{sections/09_limitations}
+\input{sections/10_ethics}
+
+% ==================================================
+% Camera-ready-only sections
+% ==================================================
+% Acknowledgments omitted because the individuals acknowledged below
+% are co-authors of the paper and are therefore already listed as authors.
+% \ifcamera
+% \input{sections/11_acknowledgments}
+% \fi
+
+\input{sections/12_use_of_ai}
+
+
+
+% ==================================================
+% Bibliography
+% ==================================================
+
+\bibliographystyle{splncs04}
+\vspace{-0.4em}
+\bibliography{custom}
+
+
+% ==================================================
+% Appendix
+% ==================================================
+% \input{sections/13_appendix}
+
+
+% ==================================================
+% End Chinese environment
+% ==================================================
+\end{CJK*}
+
+\end{document}

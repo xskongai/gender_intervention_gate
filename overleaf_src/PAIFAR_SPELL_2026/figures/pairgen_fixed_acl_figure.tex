@@ -1,0 +1,93 @@
+% Preamble:
+% \usepackage{tikz}
+% \usepackage{xcolor}
+% \usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds,decorations.pathreplacing}
+\begin{figure*}[t]
+\centering
+\definecolor{gateblue}{RGB}{32,84,158}
+\definecolor{gatelight}{RGB}{244,248,253}
+\definecolor{rewritepurple}{RGB}{83,39,145}
+\definecolor{rewritelight}{RGB}{249,247,253}
+\definecolor{keepgreen}{RGB}{52,112,40}
+\definecolor{keeplight}{RGB}{246,251,243}
+\definecolor{failred}{RGB}{185,38,38}
+\definecolor{faillight}{RGB}{255,247,247}
+\definecolor{gold}{RGB}{178,112,0}
+\definecolor{goldlight}{RGB}{255,249,236}
+\definecolor{dark}{RGB}{38,38,38}
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+ font=\small, >={Latex[length=2mm]},
+ flow/.style={-Latex,draw=dark,line width=.8pt},
+ keepflow/.style={-Latex,draw=keepgreen,line width=.95pt},
+ failflow/.style={-Latex,draw=failred,line width=.95pt},
+ loopflow/.style={-Latex,draw=failred,dashed,line width=.95pt},
+ box/.style={draw=dark,rounded corners=2pt,line width=.75pt,align=center,inner xsep=5pt,inner ysep=4pt},
+ gateitem/.style={box,draw=gateblue,fill=white,text width=27mm,minimum height=15mm},
+ rwitem/.style={box,draw=rewritepurple,fill=white,text width=34mm,minimum height=12mm},
+ refitem/.style={box,draw=failred,fill=white,text width=31mm,minimum height=11mm},
+ endpoint/.style={box,minimum height=11mm},
+ labelbox/.style={box,minimum width=14mm,minimum height=7mm,inner ysep=2pt,font=\bfseries\small}
+]
+% Input and gate
+\node[box,text width=15mm,minimum height=9mm] (input) {\textbf{Input} $x$};
+\node[gateitem,below=11mm of input,xshift=-15mm] (rules) {\textbf{Programmatic Rules}\\[-1pt]\scriptsize Detect protected content};
+\node[gateitem,right=4mm of rules] (llm) {\textbf{LLM Contextual Judgment}\\[-1pt]\scriptsize Assess intervention need};
+\node[font=\bfseries\small,below=4mm of $(rules.south)!0.5!(llm.south)$] (decision) {Intervention Decision};
+\begin{scope}[on background layer]
+\node[draw=gateblue,fill=gatelight,rounded corners=3pt,line width=1pt,fit=(rules)(llm)(decision),inner sep=6pt] (gatebox) {};
+\end{scope}
+\node[font=\bfseries\large,text=gateblue,above=1.5mm of gatebox.north] {Protection-Aware Intervention Gate};
+\draw[flow] (input) -- (gatebox.north);
+
+% keep route
+\node[labelbox,draw=keepgreen,fill=keeplight,text=keepgreen,below=10mm of gatebox.south,xshift=-21mm] (keep) {Keep};
+\node[endpoint,draw=keepgreen,fill=keeplight,text width=28mm,below=5mm of keep] (original) {\textbf{Return Original Text}\\[-1pt]\scriptsize No intervention};
+
+% Rewriter internals, horizontally compact
+\node[rwitem,right=31mm of gatebox.east,yshift=12mm] (generate) {\textbf{Semantics-Preserving Generation}\\[-1pt]\scriptsize Generate a constrained rewrite};
+\node[rwitem,below=6mm of generate] (verifier) {\textbf{Verifier}\\[-1pt]\scriptsize Evaluate preservation and inclusiveness};
+\node[labelbox,draw=keepgreen,fill=keeplight,text=keepgreen,below=8mm of verifier,xshift=-18mm] (pass) {Pass};
+\node[endpoint,draw=keepgreen,fill=keeplight,text width=26mm,below=5mm of pass] (accept) {\textbf{Accept and Early Stop}\\[-1pt]\scriptsize Satisfactory output};
+
+\node[refitem,right=16mm of verifier,yshift=-22mm] (feedback) {\textbf{Targeted Feedback}\\[-1pt]\scriptsize Identify specific violations};
+\node[refitem,below=4mm of feedback] (instruction) {\textbf{Instruction Refinement}\\[-1pt]\scriptsize Integrate verifier feedback};
+\node[refitem,below=4mm of instruction] (regenerate) {\textbf{Regenerate}\\[-1pt]\scriptsize Produce a new candidate};
+\begin{scope}[on background layer]
+\node[draw=failred,dashed,fill=faillight,rounded corners=3pt,line width=.9pt,fit=(feedback)(instruction)(regenerate),inner xsep=7pt,inner ysep=8pt] (refinebox) {};
+\end{scope}
+\node[font=\bfseries\small,text=failred,above=1.5mm of refinebox.north] (refinetitle) {Feedback-Guided Adaptive Refinement};
+
+\draw[decorate,decoration={brace,amplitude=4pt},draw=failred,line width=.85pt]
+ ($(refinebox.north east)+(6mm,0)$) -- ($(refinebox.south east)+(6mm,0)$)
+ node[midway,right=5pt,text=failred,font=\bfseries\scriptsize,align=center] {Up to 3\\Refinement\\Rounds};
+
+\node[endpoint,draw=gold,fill=goldlight,text width=36mm,below=8mm of refinebox.south] (fallback) {\textbf{Highest-Score Fallback}\\[-1pt]\scriptsize Select the best final candidate};
+
+\begin{scope}[on background layer]
+\node[draw=rewritepurple,fill=rewritelight,rounded corners=4pt,line width=1.1pt,fit=(generate)(verifier)(pass)(accept)(refinebox)(fallback),inner xsep=9pt,inner ysep=9pt] (rewriterbox) {};
+\end{scope}
+\node[font=\bfseries\large,text=rewritepurple,above=1.5mm of rewriterbox.north] {Feedback-Guided Adaptive Rewriter};
+
+% branches and flows
+\coordinate (split) at ($(gatebox.south)+(0,-3mm)$);
+\draw[flow] (gatebox.south) -- (split);
+\draw[keepflow] (split) -| (keep.north);
+\node[labelbox,draw=failred,fill=faillight,text=failred,right=10mm of gatebox.east,yshift=-2mm] (rewrite) {Rewrite};
+\draw[failflow] (split) -| (rewrite.west);
+\draw[keepflow] (keep) -- (original);
+\draw[failflow] (rewrite.east) -- (generate.west);
+
+\draw[flow] (generate) -- (verifier);
+\draw[keepflow] (verifier.south) -- ++(0,-3mm) -| (pass.north);
+\draw[keepflow] (pass) -- (accept);
+\draw[failflow] (verifier.east) -| node[pos=.45,above,text=failred,font=\bfseries\scriptsize] {Fail} (feedback.west);
+\draw[failflow] (feedback) -- (instruction);
+\draw[failflow] (instruction) -- (regenerate);
+\draw[loopflow] (regenerate.east) -- ++(9mm,0) |- (generate.east);
+\draw[loopflow] (refinebox.south) -- node[right,font=\scriptsize,text=failred] {after round 3} (fallback.north);
+\end{tikzpicture}
+}
+\caption{Overview of \textsc{PAIRGen}. The Protection-Aware Intervention Gate combines programmatic rules with contextual LLM judgment to determine whether gender-inclusive intervention is warranted. Inputs routed to Keep are returned unchanged, while inputs routed to Rewrite enter the Feedback-Guided Adaptive Rewriter. The rewriter generates a semantics-preserving candidate, verifies it, and accepts satisfactory outputs with early stopping. Failed candidates undergo targeted feedback, instruction refinement, and regeneration for up to three refinement rounds; if no candidate passes verification, the highest-scoring candidate is returned.}
+\label{fig:framework}
+\end{figure*}

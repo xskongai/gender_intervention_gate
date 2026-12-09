@@ -1,0 +1,41 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5.2pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Model} &
+\textbf{R1 pass} &
+\textbf{R2 rescue} &
+\textbf{R3 rescue} &
+\textbf{Avg. rounds} &
+\textbf{Final pass} &
+\textbf{Fallback} \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Hosted API models}} \\
+GPT-4o             & 83.24\% & 70.55\% & 37.21\% & 1.22 & 96.90\% & 3.10\% \\
+Gemini-3.6-Flash   & 86.57\% & 58.12\% & 40.82\% & 1.19 & 96.67\% & 3.33\% \\
+Qwen3.7-Plus       & 78.25\% & 53.07\% & 32.14\% & 1.32 & 93.07\% & 6.93\% \\
+GLM-5.2            & 82.89\% & 57.53\% & 36.07\% & 1.24 & 95.06\% & 4.94\% \\
+DeepSeek-V4-Pro    & 87.60\% & 62.96\% & 40.00\% & 1.17 & 97.24\% & 2.76\% \\
+\addlinespace[2pt]
+\multicolumn{7}{@{}l}{\textit{Local 7B--9B models}} \\
+Qwen3.5-9B         & 80.94\% & 59.64\% & 52.24\% & 1.27 & 96.33\% & 3.67\% \\
+GLM-4-9B           & 52.47\% & 74.64\% & 46.67\% & 1.60 & 93.57\% & 6.43\% \\
+Gemma2-9B          & 77.38\% & 64.97\% & 44.93\% & 1.31 & 95.64\% & 4.36\% \\
+Llama-3.1-8B       & 69.23\% & 52.43\% & 27.56\% & 1.45 & 89.32\% & 10.68\% \\
+Mistral-7B         & 51.09\% & 38.28\% & 20.54\% & 1.78 & 75.55\% & 24.45\% \\
+DeepSeek-R1-8B     & 55.20\% & 51.30\% & 34.76\% & 1.66 & 85.45\% & 14.55\% \\
+\midrule
+\textbf{Overall}  & \textbf{73.15\%} & \textbf{57.08\%} &
+\textbf{33.85\%} & \textbf{1.38} & \textbf{92.25\%} &
+\textbf{7.75\%} \\
+\bottomrule
+\end{tabular}
+\caption{Per-model adaptive computation of the Feedback-Guided Adaptive
+Rewriter. R2 and R3 rescue rates are calculated over the valid outputs
+entering the corresponding round. Average rounds include the reused
+first round and all new generation calls.}
+\label{tab:app-per-model-computation}
+\end{table*}

@@ -1,0 +1,17 @@
+\section{Conclusion}
+\vspace{-4pt}
+We study overcorrection in Chinese gender-inclusive generation as a failure
+of intervention-necessity calibration: LLMs may rewrite gender-related or
+bias-like expressions even when their factual, referential, identity-related,
+discourse, or pragmatic functions warrant preservation. Using
+Golden-Negative and Golden-Positive (1,588 instances), we find a 65.28\%
+average zero-shot overcorrection rate across 11 LLMs.
+
+To mitigate this failure, PAIFAR separates intervention judgment from rewrite
+realization. Its Protection-Aware Intervention Gate reduces overcorrection to
+a conservative upper bound of 7.13\%, while its Feedback-Guided Adaptive
+Rewriter raises macro-average overall success from 82.20\% to 94.89\%.
+These results show that reliable gender-inclusive generation requires
+calibrated decisions about when to intervene and controlled realization when
+intervention is justified. Future work will examine this framework across
+languages, bias types, and more open-ended generation settings.

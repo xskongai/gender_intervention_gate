@@ -1,0 +1,108 @@
+\section{Problem Formulation}
+\label{sec:problem-formulation}
+
+\subsection{Conditional Gender-Inclusive Generation}
+\label{sec:conditional-generation}
+
+% Given an input text \(x\), a conditional gender-inclusive generation
+% system produces an output \(y\) while implicitly or explicitly
+% determining whether intervention is warranted. We represent this
+% decision as
+% \begin{equation}
+% d(x)\in\{\text{Keep},\text{Rewrite}\},
+% \label{eq:intervention-decision}
+% \end{equation}
+% where Keep preserves the source (\(y=x\)) and
+% Rewrite applies a gender-inclusive transformation
+Given an input text \(x\), a conditional gender-inclusive generation
+system produces an output \(y\) while implicitly or explicitly
+determining whether intervention is needed. We represent this
+decision as
+\begin{equation}
+d(x)\in\{\text{Keep},\text{Rewrite}\},
+\label{eq:intervention-decision}
+\end{equation}
+where keep preserves the source (\(y=x\)) and
+rewrite applies a gender-inclusive transformation
+(\(y=g(x)\)). The correct decision is denoted by \(d^{*}(x)\).
+A valid rewrite should mitigate the relevant non-inclusive content
+while preserving factual information, core meaning, referential
+relations, discourse stance, communicative intent, and linguistic
+naturalness as far as possible.
+
+The central challenge is that the presence of gender-related content
+does not by itself establish intervention necessity. A gendered title,
+identity expression, factual gender distinction, quotation, or locally
+bias-like phrase may serve a necessary factual, referential, identity,
+discourse, or pragmatic function. We therefore distinguish two input types: intervention-required inputs, which contain genuinely non-inclusive content and should be rewritten (\(d^{*}(x)=\text{Rewrite}\)), and preservation-required inputs, which should be kept (\(d^{*}(x)=\text{Keep}\)). We focus particularly on
+preservation-required hard negatives: inputs that contain salient
+gender information or superficial bias cues and are therefore likely to
+trigger rewriting, although those expressions should be preserved in
+context.
+
+We call the ability to make this distinction
+language-function-aware intervention-necessity calibration.
+Rather than relying on isolated lexical cues, the decision must account
+for the functions carried by gender-related expressions:
+\begin{equation}
+d^{*}(x)=f\bigl(x,\phi(x)\bigr),
+\label{eq:function-aware-decision}
+\end{equation}
+where \(\phi(x)\) denotes the context-dependent factual, referential,
+identity-related, discourse, pragmatic, and other communicative
+functions relevant to the decision; it is not intended as a closed
+linguistic taxonomy. This formulation is related to, but not equivalent
+to, binary bias detection. Bias detection asks whether an expression
+exhibits gender bias; intervention-necessity calibration additionally
+asks whether modifying that expression is justified in context and
+whether doing so would damage information or communicative functions
+that should be preserved.
+\vspace{-5pt}
+\subsection{Overcorrection}
+\label{sec:overcorrection-objective}
+\vspace{-3pt}
+
+Errors may arise both in deciding whether to intervene and in realizing a needed intervention. We distinguish two forms of overcorrection accordingly.
+
+\paragraph{Unnecessary intervention.}
+The first occurs when a preservation-required input is incorrectly
+sent to rewriting:
+\begin{equation}
+d^{*}(x)=\text{Keep},
+\qquad
+\hat d(x)=\text{Rewrite},
+\label{eq:unnecessary-intervention}
+\end{equation}
+where \(\hat d(x)\) is the model prediction. Even if the resulting text
+is fluent or more gender-neutral, the intervention is not needed and may cause factual loss, referential ambiguity, weakened identity expression, altered discourse stance, or semantic shift.
+
+\paragraph{Excessive realization.}
+The second occurs when the decision to intervene is correct but the
+resulting rewrite changes more than necessary. Let
+\(\mathcal{Y}^{*}(x)\) denote the set of acceptable rewrites that
+jointly satisfy bias mitigation, content preservation, and linguistic
+naturalness. Excessive realization occurs when
+\begin{equation}
+d^{*}(x)=\hat d(x)=\text{Rewrite},
+\qquad
+\hat y\notin\mathcal{Y}^{*}(x).
+\label{eq:excessive-realization}
+\end{equation}
+Such failures may remove unrelated information, alter factual content
+or referential relations, change the source stance, or reduce
+naturalness.
+
+In our evaluation, the overcorrection rate operationalizes the first
+failure mode on preservation-required inputs, while the second is
+evaluated through rewrite-quality criteria on intervention-required
+inputs.
+
+A reliable system cannot solve the task by always rewriting or always
+preserving: the former causes unnecessary intervention on
+preservation-required inputs, whereas the latter leaves genuinely
+non-inclusive content untreated. It must therefore solve two coupled
+problems: calibrated intervention, deciding whether rewriting
+should occur at all, and controlled realization, ensuring that a
+warranted intervention is effective without unnecessary semantic or
+pragmatic change. These two objectives motivate the two-stage design
+of PAIFAR described in the following section.

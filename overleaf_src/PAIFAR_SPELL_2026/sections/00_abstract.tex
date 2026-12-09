@@ -1,0 +1,26 @@
+\begin{abstract}
+Gender-inclusive rewriting is often evaluated on inputs already treated as
+requiring intervention, emphasizing how problematic language should be revised
+while giving less attention to whether intervention is needed in the first
+place. We formulate this input-level decision as
+\textbf{language-function-aware intervention-necessity calibration} and study
+overcorrection in Chinese gender-inclusive generation when models intervene
+despite preservation being needed. To evaluate this capability, we construct
+two complementary evaluation sets containing 1,588 instances.
+Golden-Negative contains 717 preservation-required hard negatives with
+salient gender-related or bias-like cues whose factual, referential,
+identity-related, discourse, or pragmatic functions justify preservation,
+while Golden-Positive contains 871 intervention-required instances
+that prevent an always-keep strategy from appearing successful. Across 11
+language models, zero-shot conditional rewriting yields an average
+overcorrection rate of 65.28\% on Golden-Negative, showing that
+unnecessary intervention is widespread across model families. To address this failure, we propose PAIFAR, which separates intervention judgment from rewrite realization. The Protection-Aware Intervention Gate determines whether rewriting is needed, while the Feedback-Guided Adaptive Rewriter controls justified revisions through semantic-preservation constraints, verification, and targeted refinement. The gate reduces average overcorrection to a conservative upper
+bound of 7.13\%, while the rewriter improves macro-average overall success from
+82.20\% to 94.89\%. These results show that reliable gender-inclusive
+generation requires not only effective rewriting, but calibrated judgment
+about \emph{when to intervene} and controlled realization of
+\emph{how to intervene}.
+
+\keywords{Gender-inclusive generation \and Overcorrection \and Chinese NLP
+\and Large language models}
+\end{abstract}

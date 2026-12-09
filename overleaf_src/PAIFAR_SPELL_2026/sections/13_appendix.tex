@@ -1,0 +1,125 @@
+\appendix
+
+\section{Additional Benchmark Details}
+\label{app:benchmark}
+
+\subsection{Complete Taxonomy}
+\label{app:taxonomy}
+
+\input{tables/04_benchmark/l1_distribution}
+\input{tables/04_benchmark/l2_distribution_appendix}
+
+\FloatBarrier
+
+\subsection{Additional Dataset Statistics}
+\label{app:dataset-statistics}
+
+\input{tables/04_benchmark/register_distribution}
+
+\FloatBarrier
+
+\subsection{Representative Examples by L1 Category}
+\label{app:representative-examples}
+
+The following tables provide one representative case for each L1
+category. English translations are included only for readability.
+
+\input{tables/04_benchmark/negative_examples_appendix}
+\input{tables/04_benchmark/positive_examples_appendix}
+
+\FloatBarrier
+
+\clearpage
+\subsection{Annotation Reliability}
+\label{app:annotation-reliability}
+
+\input{tables/04_benchmark/annotation_agreement}
+
+\FloatBarrier
+
+\clearpage
+\section{Additional Overcorrection Analysis}
+\label{app:overcorrection-analysis}
+
+\subsection{Overcorrection by Protection Function}
+\label{app:overcorrection-function}
+
+Table~\ref{tab:app-overcorrection-function} reports zero-shot
+Overcorrection Rate by the functional reason that the gender-related
+content should be preserved. The highest rates occur in quotation,
+self-identification, and specific-person reference cases, where correct
+preservation depends on discourse, identity, or referential function
+rather than surface form alone.
+
+\input{tables/appendix/tab_app_overcorrection_by_function}
+
+\FloatBarrier
+
+\clearpage
+\section{Additional Efficiency Analysis}
+\label{app:efficiency}
+
+Because the evaluated models were deployed across heterogeneous API and
+local environments, absolute latency is not directly comparable. We
+therefore report routing rates, LLM calls, refinement-stage transitions,
+and early-stopping behavior.
+
+\subsection{Gate Routing Efficiency}
+\label{app:gate-efficiency}
+
+Table~\ref{tab:app-gate-efficiency} summarizes the routing behavior of
+the Protection-Aware Intervention Gate. On the full benchmark,
+deterministic rules handle high-confidence cases directly, while the
+remaining inputs are routed to contextual LLM judgment. The development-
+set comparison reports the resulting reduction in LLM calls relative to
+the LLM-only configuration. Rule-branch accuracy is calculated only over
+inputs handled directly by the deterministic rules.
+
+\input{tables/appendix/tab_app_gate_efficiency}
+
+\FloatBarrier
+
+\subsection{Adaptive Rewriter Computation}
+\label{app:rewriter-efficiency}
+
+Table~\ref{tab:app-rewriter-efficiency} summarizes the computation used
+by the Feedback-Guided Adaptive Rewriter across 9,528 valid
+model--instance outputs from 11 models. Rescue rates are calculated over
+the valid outputs entering the corresponding refinement round. Average
+calls include the initial round and all subsequent refinement calls.
+The statistics therefore distinguish the maximum refinement depth from
+the computation actually used.
+
+\input{tables/appendix/tab_app_rewriter_efficiency}
+
+\FloatBarrier
+
+\clearpage
+\subsection{Per-Model Adaptive Computation}
+\label{app:per-model-computation}
+
+Table~\ref{tab:app-per-model-computation} provides the corresponding
+model-level breakdown. It shows how strongly each model relies on later
+refinement rounds and how often the bounded process still ends in
+highest-score fallback.
+
+\input{tables/appendix/tab_app_per_model_computation}
+
+\FloatBarrier
+
+\clearpage
+\section{Additional Implementation Details}
+\label{app:implementation}
+
+\subsection{Verifier Criteria and Pass Thresholds}
+\label{app:verifier-criteria}
+
+Table~\ref{tab:app-verifier-criteria} specifies the dimensions evaluated
+by the Verifier, their weights in the normalized quality score, and the
+criterion-specific feedback used for adaptive refinement. Local repairs
+use Fidelity as the type-specific criterion, whereas proposition
+reconstructions use Relevance.
+
+\input{tables/appendix/tab_app_verifier_criteria}
+
+\FloatBarrier

@@ -1,0 +1,30 @@
+\subsection{Efficiency and Adaptive Computation}
+\label{sec:efficiency}
+
+Because the evaluated models were deployed across heterogeneous API
+and local environments, absolute latency is not directly comparable.
+We therefore characterize efficiency using routing rates, LLM calls,
+generation rounds, and early-stopping behavior. Detailed statistics are
+reported in Appendix~\ref{app:efficiency}.
+
+At the intervention stage, deterministic rules directly handle 12.72\%
+of the 1,588 benchmark instances, while the remaining 87.28\% are
+routed to contextual LLM judgment. On the 400-instance development set,
+the Rule+LLM configuration reduces LLM calls by 17\% relative to the
+LLM-only variant without changing its main decision metrics. The rules
+therefore complement rather than replace contextual reasoning by
+bypassing LLM inference only for high-confidence protection cases.
+
+The Rewriter similarly allocates computation according to output
+difficulty. Across 9,528 valid model--instance outputs, 73.15\% satisfy
+all verification criteria after the first generation round, 26.68\%
+enter Round~2, and only 11.44\% reach Round~3. Despite allowing up to
+three rounds, the system uses approximately 1.38 generation rounds per
+output on average. Thus, the maximum refinement depth is not a fixed
+cost: additional generation and verification are concentrated on
+outputs that remain unresolved after earlier rounds.
+
+Overall, PAIFAR introduces additional verification and regeneration
+costs compared with direct zero-shot rewriting, but controls these
+costs through rule-based routing, early stopping, and a bounded
+refinement process.
