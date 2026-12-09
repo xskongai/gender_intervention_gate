@@ -12,7 +12,7 @@ This repository contains the main PAIFAR implementation, including the **Protect
 PAIFAR separates **whether to intervene** from **how to rewrite**.
 
 <p align="center">
-  <img src="docs/figures/paifar_framework.png"
+  <img src="docs/figures/00_PAIFAR_framework.png"
        alt="PAIFAR Framework"
        width="100%">
 </p>
