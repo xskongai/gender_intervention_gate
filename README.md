@@ -1,4 +1,4 @@
-# PAIFAR
+# When Should We Intervene? Measuring and Mitigating Overcorrection in Chinese Gender-Inclusive Generation
 
 **PAIFAR** (Protection-Aware Intervention and Feedback-Guided Adaptive Rewriting) is a framework for measuring and mitigating **overcorrection in Chinese gender-inclusive generation**.
 
