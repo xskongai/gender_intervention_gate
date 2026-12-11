@@ -1,0 +1,111 @@
+\section{Results and Analysis}
+\vspace{-2pt}
+\label{sec:results}
+
+% We first examine whether Golden-Negative reveals systematic
+% overcorrection in existing LLMs, and then evaluate whether the two
+% components of PAIFAR improve intervention calibration and rewrite
+% realization. Finally, we analyze efficiency and residual failures.
+
+\vspace{-3pt}
+\subsection{Benchmark Evaluation: Overcorrection}
+\label{sec:overcorrection-results}
+\vspace{-3pt}
+
+As shown in Table~\ref{tab:overcorrection}, direct zero-shot rewriting exhibits substantial overcorrection on
+Golden-Negative: across 11 models, average OR is 65.28\%, and even the
+strongest model, Qwen3.7-Plus, modifies 28.31\% of the 717 inputs that
+should remain unchanged. Thus, instructing models to rewrite only when
+necessary does not reliably control intervention.
+
+\input{tables/07_results/tab_07_1_overcorrection}
+
+Hosted models generally show lower OR than local 7B–9B models, but
+variation within both groups rules out a simple scale or deployment
+explanation. OR is especially high for quotation and reported speech
+(81.52\%), self-identification and self-reference (79.36\%), and
+known-gender individual reference (74.04\%), where gender information
+serves necessary discourse, identity, or referential functions. These
+results reveal a systematic tendency to treat salient gender cues as
+sufficient grounds for intervention despite contextual reasons for
+preservation.
+\subsection{Protection-Aware Intervention Gate}
+\label{sec:gate-results}
+
+\paragraph{Gate effectiveness.}
+Table~\ref{tab:gate-main} shows that the Protection-Aware Intervention Gate substantially reduces
+unnecessary intervention across all evaluated models. Average OR
+decreases from 65.28\% under direct zero-shot rewriting to a
+conservative upper bound of 7.13\%, a relative reduction of at least
+89.09\%.
+
+\input{tables/07_results/tab_07_2_gate_main}
+
+The improvement is not obtained by indiscriminately predicting "keep". Evaluated jointly on Golden-Negative and
+Golden-Positive, the Gate retains sensitivity to both classes,
+with the strongest configuration reaching 96.99\% balanced accuracy.
+This supports separating intervention judgment from generation:
+explicitly deciding whether intervention is warranted provides more
+reliable control than requiring a single rewriting instruction to make
+both decisions simultaneously.
+\paragraph{Gate ablation.}
+We conduct component-level ablation on a fixed 400-instance development set, while final gate effectiveness is evaluated on the full benchmark. These ablation results, reported in Table~\ref{tab:gate-ablation}, were obtained during model development; we therefore did not repeat all ablation configurations over the full dataset. On this development set, the full Rule+LLM configuration retains the same 96.79\% balanced accuracy as LLM-only while reducing contextual LLM calls from 100\% to 83\%.
+
+
+\input{tables/07_results/tab_07_2_gate_ablation}
+
+Rules-only resolves only 17\% of the development instances, showing that deterministic rules cannot replace contextual judgment. In the full Rule+LLM cascade, all cases not resolved by the rules are routed to the contextual LLM, leaving no unresolved cases by design. The two components are therefore complementary: rules handle well-defined, high-confidence cases, while the LLM resolves inputs whose intervention status depends on broader semantic, discourse, or pragmatic information.
+
+% \FloatBarrier
+\vspace{-3pt}
+\subsection{Feedback-Guided Adaptive Rewriter}
+\label{sec:rewriter-results}
+\vspace{-3pt}
+
+\paragraph{Overall effectiveness.}
+Across all 11 models on Golden-Positive, the full rewriter raises
+macro-average overall success from 82.20\% to 94.89\%, as detailed in Table~\ref{tab:rewriter-main}, with debiasing
+effectiveness increasing from 75.24\% to 97.24\%, linguistic naturalness
+from 94.70\% to 99.51\%, and fidelity/relevance from 83.64\% to 92.39\%.
+
+\input{tables/07_results/tab_07_3_writer_baseline_vs_proposed}
+
+These gains are consistent across models, showing that the rewriter improves
+inclusivity while preserving linguistic quality and content. Together with the
+Gate results, this supports separating intervention judgment from controlled
+rewrite realization.
+\paragraph{Component contributions.}
+The cumulative ablation separates semantic-preservation constraints from
+adaptive refinement. Semantic-preservation raises macro-average overall
+success from 82.20\% to 87.29\% (+5.09), while verification and
+feedback-guided refinement further raise it to 94.89\% (+7.61 over the
+preceding setting; +12.70 over zero-shot), as summarized in Table~\ref{tab:rewriter-ablation}.
+
+\input{tables/07_results/tab_07_3_rewriter}
+
+Preservation constraints improve the initial rewrite, while verification and
+targeted refinement correct residual failures, showing that the additional
+gain comes from feedback-guided correction rather than repeated generation
+under an unchanged instruction.
+
+% \FloatBarrier
+\vspace{-3pt}
+\subsection{Efficiency and Residual Analysis}
+\label{sec:efficiency-residual}
+\vspace{-3pt}
+
+PAIFAR allocates computation according to instance difficulty, with
+programmatic rules directly handling 202 of the 1,588 benchmark
+instances (12.72\%). Across
+9,528 valid Rewriter outputs (53 network/runtime failures excluded), 73.15\%
+pass verification in the first round, with an average of only 1.38 rounds
+despite a three-round limit. Rule-based routing and early stopping therefore
+reduce unnecessary model calls.
+
+Within three rounds, 8,790 outputs (92.25\%) satisfy all verification
+requirements, while 738 (7.75\%) require highest-score fallback. Among fallback
+cases, unresolved debiasing (93.22\%) is substantially more common than
+fidelity/relevance (46.07\%) or naturalness (15.58\%), indicating that the main
+remaining challenge is stronger bias mitigation without sacrificing source
+fidelity. Highest-score fallback further protects against degradation when later
+refinement does not improve all criteria simultaneously.

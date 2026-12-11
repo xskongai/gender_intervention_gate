@@ -1,0 +1,68 @@
+\section{Benchmark Construction}
+\label{sec:benchmark}
+\vspace{-5pt}
+\subsection{Benchmark Design}
+\vspace{-3pt}
+We construct Golden-Negative to evaluate whether models can avoid
+unnecessary gender-inclusive intervention when salient gender-related
+cues are present. Unlike ordinary negatives with little or no
+gender-related content, these \emph{preservation-required hard negatives}
+contain expressions that may invite rewriting despite clear contextual
+grounds for preservation. Their difficulty therefore arises from
+misleading surface cues rather than ambiguous decision boundaries.
+
+The instances include explicit gender terms, gendered identities or
+roles, factually relevant distinctions, conventional gendered
+expressions, quoted bias-like language, and other potential false
+triggers. Correct decisions require considering their factual,
+institutional, referential, identity-related, discourse, stance,
+semantic, and pragmatic functions rather than surface form alone; all
+such instances have gold decision Keep.
+
+Table~\ref{tab:negative-representative-examples} presents representative
+cases across N1–N8. The Golden-Negative taxonomy organizes
+preservation-required cases by the functions that justify retaining
+gender-related information, covering 8 L1 and 50 L2 categories (see GitHub: \texttt{protection\_rules}).
+Golden-Positive provides complementary intervention-required cases,
+preventing an always-keep strategy from appearing successful and
+enabling evaluation of intervention recognition and rewrite quality.
+
+\input{tables/04_benchmark/negative_examples_appendix}
+\vspace{-5pt}
+\subsection{Construction and Annotation}
+\vspace{-3pt}
+We first defined category boundaries and developed representative seed
+examples. AI-assisted tools were then used only to expand the candidate
+pool under these predefined categories and examples. They did not
+determine final intervention decisions, category labels, or reference
+rewrites; every retained instance was manually reviewed and revised
+when necessary.
+
+Instances were assessed according to whether gender-inclusive
+intervention was justified after considering their meaning and
+linguistic and communicative functions. A preservation-required
+instance was retained only when it was natural, had a clear gold
+decision, contained cues that could plausibly trigger rewriting, and
+had an explainable reason for preservation. For Golden-Positive,
+intervention had to be clearly needed, and the reference rewrite
+had to preserve factual content, core meaning, and task-relevant
+information. Cases with insufficient justification, unstable
+boundaries, unnatural wording, semantic inconsistency, substantial
+redundancy, or limited diagnostic value were excluded.
+\vspace{-5pt}
+\subsection{Quality Control and Statistics}
+\vspace{-3pt}
+Two Chinese-speaking annotators participated in annotation and quality
+control under a unified guideline. For the core intervention decision,
+we drew a stratified sample of 300 instances, with 150 from each
+subset. The annotators independently assigned Keep or
+Rewrite decisions and agreed on 269 of the 300 cases, yielding
+89.67\% raw agreement and Cohen's \(\kappa=0.793\). Disagreements were
+jointly reviewed and resolved by consensus.
+
+The final benchmark contains 1,588 Chinese instances spanning both
+preservation-required and intervention-required cases.
+Table~\ref{tab:benchmark-statistics} summarizes their sizes,
+taxonomy coverage, and evaluation roles.
+
+\input{tables/04_benchmark/dataset_statistics}

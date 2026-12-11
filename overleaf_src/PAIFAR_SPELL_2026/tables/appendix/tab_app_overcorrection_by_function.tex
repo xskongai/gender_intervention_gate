@@ -1,0 +1,24 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Protection function} & \textbf{N} & \textbf{Mean OCR $\downarrow$} \\
+\midrule
+Quotation / reported speech       & 91  & 81.52\% \\
+Self-identification / self-reference & 59  & 79.36\% \\
+Known-gender individual reference & 132 & 74.04\% \\
+Institutional / statistical distinction & 103 & 67.78\% \\
+Historical residual expressions   & 42  & 61.04\% \\
+Physiological / medical necessity  & 98  & 60.76\% \\
+Proper names / fixed titles        & 103 & 53.75\% \\
+False surface triggers             & 89  & 43.82\% \\
+\bottomrule
+\end{tabular}
+\caption{Mean zero-shot overcorrection rate by protection function on
+Golden-Negative. OCR is averaged across the 11 evaluated models
+within each category.}
+\label{tab:app-overcorrection-function}
+\end{table}

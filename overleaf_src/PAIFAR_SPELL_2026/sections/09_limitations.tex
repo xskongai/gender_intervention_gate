@@ -1,0 +1,41 @@
+\section*{Limitations}
+
+The empirical evidence in this study is primarily drawn from Chinese
+gender-inclusive rewriting, with the current evaluation focusing on
+sentence-level or limited-context inputs. The findings therefore cannot
+be directly generalized to other languages, cultural contexts, forms of
+social bias, or open-ended generation tasks. Although the general idea
+of separating intervention decision from rewrite realization may have
+broader applicability, languages differ in how gender is encoded, how
+inclusive language is defined, and where pragmatic boundaries are
+drawn. The protection rules, category system, and prompt design used in
+PAIFAR would therefore require adaptation and further validation before
+being transferred to new languages or domains.
+
+Second, deciding whether an expression should be preserved or rewritten
+is not always fully objective. Speaker stance, communicative purpose,
+identity expression, reported-speech relations, and cultural norms may
+all affect whether intervention is warranted. We use unified annotation
+guidelines and category definitions to improve consistency, but
+reasonable disagreement may remain in boundary cases involving implicit
+stance, irony, complex quotation, or pragmatic ambiguity. In addition,
+although the current dataset covers a range of factual, referential,
+identity-related, discourse, and pragmatic functions, it cannot exhaust
+all naturally occurring uses in Chinese. Golden-Negative and
+Golden-Positive should therefore be understood as an
+operational evaluation framework rather than the sole normative standard
+for gender-inclusive language use.
+
+Finally, the performance of PAIFAR remains dependent on the reliability
+of its individual components. Programmatic rules can consistently handle
+only high-confidence cases with relatively clear boundaries, while the
+remaining inputs still require contextual judgment from language models.
+The Feedback-Guided Adaptive Rewriter relies on a Verifier to identify
+problems in debiasing effectiveness, naturalness, and content quality,
+but the Verifier may itself make errors, particularly when it shares
+similar biases with the generation model. The maximum of three
+refinement rounds balances effectiveness and cost, but does not guarantee
+that all complex global-reconstruction failures can be corrected.
+Moreover, hosted API models may change over time, so later runs may
+produce somewhat different results even under the same prompts and
+decoding settings.

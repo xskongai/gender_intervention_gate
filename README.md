@@ -12,30 +12,10 @@ This repository contains the main PAIFAR implementation, including the **Protect
 PAIFAR separates **whether to intervene** from **how to rewrite**.
 
 <p align="center">
-  <img src="docs/figures/paifar_framework.png"
+  <img src="docs/figures/00_PAIFAR_framework.png"
        alt="PAIFAR Framework"
        width="100%">
 </p>
-
-```text
-Input
-  │
-  ▼
-Intervention Gate
-  │
-  ├── KEEP ──────► Original Text
-  │
-  └── REWRITE
-          │
-          ▼
-Adaptive Rewriter
-          │
-          ▼
-Verifier → Feedback → Refinement
-          │
-          ▼
-      Final Output
-```
 
 > **Decide whether intervention is necessary before deciding how to rewrite.**
 
@@ -111,13 +91,3 @@ PAIFAR supports evaluation of:
 
 For systematic overcorrection evaluation and comparative experiments, see [`over_correction_eval`](https://github.com/xskongai/over_correction_eval).
 
-## Citation
-
-```bibtex
-@inproceedings{kong2026paifar,
-  title     = {PAIFAR: Measuring and Mitigating Overcorrection in Chinese Gender-Inclusive Generation},
-  author    = {Kong, Xiaoshuang and others},
-  booktitle = {Proceedings of SPELLL 2026},
-  year      = {2026}
-}
-```

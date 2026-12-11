@@ -1,0 +1,39 @@
+% Requires: \usepackage{booktabs}
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\multicolumn{5}{l}{\textit{(a) Effect of programmatic rules}} \\
+\cmidrule(lr){1-5}
+Configuration
+& \shortstack{Rewrite\\Rec. $\uparrow$}
+& \shortstack{Keep\\Rec. $\uparrow$}
+& \shortstack{BAcc\\$\uparrow$}
+& \shortstack{LLM Calls\\$\downarrow$} \\
+\midrule
+LLM-only
+& 96.35 & 97.24 & 96.79 & 100.00 \\
+Rule+LLM
+& 96.35 & 97.24 & 96.79 & \textbf{83.00} \\
+\midrule
+\multicolumn{5}{l}{\textit{(b) Effect of contextual LLM fallback}} \\
+\cmidrule(lr){1-5}
+Configuration
+& \shortstack{Decision\\Cov. $\uparrow$}
+& \shortstack{Resolved\\Acc. $\uparrow$}
+& \shortstack{Unresolved\\$\downarrow$}
+& \shortstack{BAcc\\$\uparrow$} \\
+\midrule
+Rules-only
+& 17.00 & 100.00 & 83.00 & -- \\
+Rule+LLM
+& \textbf{100.00} & 96.75 & \textbf{0.00} & \textbf{96.79} \\
+\bottomrule
+\end{tabular}
+\caption{Ablation of the Protection-Aware Intervention Gate on the
+400-instance development set. Rules-only accuracy is computed over
+routed instances; -- denotes undefined full-set BAcc.}
+\label{tab:gate-ablation}
+\end{table}

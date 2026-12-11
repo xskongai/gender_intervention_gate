@@ -1,0 +1,35 @@
+\subsection{Overcorrection Evaluation}
+\label{sec:overcorrection-evaluation}
+
+Table~\ref{tab:overcorrection} presents the zero-shot overcorrection
+results on the 717 Golden-Negative instances. Across the 11
+evaluated models, the average overcorrection rate reaches 65.28\%,
+demonstrating that unnecessary intervention is a prevalent rather than
+model-specific failure. Notably, even the strongest model modifies more
+than one quarter of the inputs that should remain unchanged. Thus,
+instructing models to rewrite only when necessary does not by itself
+provide reliable control over whether intervention should occur.
+
+\input{tables/07_results/tab_07_1_overcorrection}
+
+Hosted models generally exhibit lower overcorrection than the local
+7B--9B models, but the substantial variation within both groups rules
+out a simple explanation based on model scale or deployment setting.
+Instead, the results suggest that models differ considerably in how
+they interpret the gender-inclusive rewriting objective and how they
+trade off inclusivity against fidelity to the source.
+
+The problem becomes more pronounced when correct decisions depend on
+contextual function rather than surface form. Models are particularly
+vulnerable in cases involving quotations, self-identification, and
+references to specific individuals, where gendered expressions carry
+necessary discourse, identity, or referential information. These errors
+indicate that models often treat the presence of gender-related language
+as sufficient evidence for intervention, without adequately considering
+why that language appears in context.
+
+Taken together, the evaluation establishes overcorrection as a
+systematic limitation of zero-shot Chinese gender-inclusive rewriting.
+The findings motivate separating the decision of whether to intervene
+from the subsequent generation process, rather than relying on a single
+rewriting instruction to perform both functions.

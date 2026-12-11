@@ -1,0 +1,161 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.08}
+
+\begin{tabular}{@{}rllcrrcrrr@{}}
+\toprule
+\textbf{Rank} &
+\textbf{Model} &
+\textbf{Group} &
+\textbf{Params.} &
+\textbf{KEEP $\uparrow$} &
+\textbf{Over-edit $\downarrow$} &
+\textbf{95\% CI} &
+\textbf{Over-edited} &
+\textbf{Fmt.\ viol.\ $\downarrow$} &
+\textbf{Latency $\downarrow$} \\
+\midrule
+
+1
+& Qwen3.7-Plus
+& API
+& --
+& \textbf{71.69}
+& \textbf{28.31}
+& [25.14, 31.72]
+& 203
+& 0.00
+& 12.68 \\
+
+2
+& DeepSeek-V4-Pro
+& API
+& --
+& \underline{62.76}
+& \underline{37.24}
+& [33.78, 40.84]
+& 267
+& 1.95
+& 3.78 \\
+
+3
+& Gemini-3.6-Flash
+& API
+& --
+& 54.53
+& 45.47
+& [41.86, 49.13]
+& 326
+& 0.28
+& 3.60 \\
+
+4
+& GLM-5.2
+& API
+& --
+& 53.42
+& 46.58
+& [42.96, 50.24]
+& 334
+& 4.32
+& 18.66 \\
+
+5
+& GLM-4-9B
+& Local
+& 9B
+& 30.68
+& 69.18
+& [65.70, 72.45]
+& 496
+& 0.70
+& 0.62 \\
+
+6
+& Llama-3.1-8B
+& Local
+& 8B
+& 27.06
+& 72.80
+& [69.43, 75.93]
+& 522
+& 0.00
+& 0.86 \\
+
+7
+& DeepSeek-R1-8B
+& Local
+& 8B
+& 24.41
+& 75.59
+& [72.32, 78.59]
+& 542
+& 0.28
+& 10.14 \\
+
+8
+& Gemma2-9B
+& Local
+& 9.24B
+& 19.11
+& 80.75
+& [77.71, 83.47]
+& 579
+& 0.00
+& 1.00 \\
+
+9
+& GPT-4o
+& API
+& --
+& 16.60
+& 83.40
+& [80.50, 85.95]
+& 598
+& 0.14
+& 0.74 \\
+
+10
+& Mistral-7B
+& Local
+& 7B
+& 11.72
+& 88.28
+& [85.72, 90.44]
+& 633
+& 11.72
+& 1.31 \\
+
+11
+& Qwen3.5-9B
+& Local
+& 9B
+& 9.48
+& 90.52
+& [88.15, 92.45]
+& 649
+& 0.14
+& 1.08 \\
+
+\bottomrule
+\end{tabular}
+
+\caption{
+Content-preservation performance of direct gender-inclusive rewriting
+baselines on the Golden-Negative benchmark.
+keep is the percentage of inputs preserved without content-level
+over-editing, while Over-edit is the percentage containing unnecessary
+content modifications.
+The 95\% confidence intervals are reported for the over-edit rate.
+Over-edited denotes the number of content-level over-edited instances;
+Fmt.\ viol.\ is the output-format violation rate; and Latency is the
+average inference time per instance in seconds.
+Models are ranked by keep.
+The best and second-best content-preservation results are shown in
+\textbf{bold} and \underline{underlined}, respectively.
+}
+
+\label{tab:over_edit_rate}
+\end{table*}

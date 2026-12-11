@@ -1,0 +1,25 @@
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Metric} & \textbf{Result} \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Full benchmark ($N=1{,}588$)}} \\
+Rule-routed inputs         & 202 (12.72\%) \\
+LLM-routed inputs          & 1,386 (87.28\%) \\
+Rule-branch accuracy       & 100.00\% \\
+\addlinespace[2pt]
+\multicolumn{2}{@{}l}{\textit{Development set ($N=400$)}} \\
+LLM-only calls             & 400 (100.00\%) \\
+Rule+LLM calls             & 332 (83.00\%) \\
+LLM-call reduction         & 17.00\% \\
+LLM-only balanced accuracy & 96.79\% \\
+Rule+LLM balanced accuracy & 96.79\% \\
+\bottomrule
+\end{tabular}
+\caption{Routing efficiency of the Protection-Aware Intervention Gate.}
+\label{tab:app-gate-efficiency}
+\end{table}

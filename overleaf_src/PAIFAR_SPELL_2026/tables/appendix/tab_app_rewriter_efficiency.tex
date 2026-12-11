@@ -1,0 +1,32 @@
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Metric} & \textbf{N} & \textbf{Rate} \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Stage transitions}} \\
+Valid model--instance outputs & 9,528 & 100.00\% \\
+Round-1 accepted              & 6,970 & 73.15\% \\
+Round-2 triggered             & 2,542 & 26.68\% \\
+Round-2 accepted              & 1,451 & 57.08\%$^{\dagger}$ \\
+Round-3 queued                & 1,091 & 11.45\% \\
+Round-3 valid outputs         & 1,090 & 11.44\% \\
+Round-3 accepted              & 369   & 33.85\%$^{\ddagger}$ \\
+Final accepted                & 8,790 & 92.25\% \\
+Highest-score fallback        & 738   & 7.75\% \\
+\addlinespace[2pt]
+\multicolumn{3}{@{}l}{\textit{Computation}} \\
+New generation calls          & 3,636 & --- \\
+New verifier calls            & 3,600 & --- \\
+Average generation rounds     & ---   & 1.38 \\
+Average verifier calls        & ---   & 1.38 \\
+\bottomrule
+\end{tabular}
+\caption{Adaptive computation of the Feedback-Guided Adaptive Rewriter.
+$^{\dagger}$Calculated over the 2,542 outputs entering Round~2.
+$^{\ddagger}$Calculated over the 1,090 valid Round-3 outputs.}
+\label{tab:app-rewriter-efficiency}
+\end{table}

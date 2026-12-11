@@ -1,0 +1,26 @@
+% Requires: \usepackage{booktabs}
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.46\columnwidth}ccc@{}}
+\toprule
+Setting & Overall & $\Delta_{\mathrm{prev}}$ & $\Delta_{\mathrm{ZS}}$ \\
+\midrule
+Zero-shot
+& 82.20 & -- & -- \\
+$+$ Semantic-Preservation
+& 87.29 & +5.09 & +5.09 \\
+\textbf{\shortstack[l]{$+$ Feedback-Guided Adaptive\\Refinement}}
+& \textbf{94.89} & \textbf{+7.61} & \textbf{+12.70} \\
+\bottomrule
+\end{tabular}
+\caption{Macro-average cumulative ablation across 11 models.}
+\label{tab:macro-ablation-summary}
+\vspace{2pt}
+
+\parbox{\columnwidth}{\scriptsize
+$\Delta_{\mathrm{prev}}$ denotes the gain over the preceding setting;
+$\Delta_{\mathrm{ZS}}$ denotes the cumulative gain over Zero-shot.}
+\end{table}
